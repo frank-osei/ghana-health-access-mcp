@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Data: large, and someone else's. People download it themselves (see README).
+data/*
+!data/.gitkeep
+*.zip
+
+# Secrets: never push these
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

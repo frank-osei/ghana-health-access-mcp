@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "_note": "Made-up facilities for tests only. Not real data.",
+  "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.170, 5.680]},
+     "properties": {"name": "Test Hospital Alpha", "amenity": "hospital", "healthcare": "hospital", "operator:type": "public", "osm_id": "1"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.166, 5.690]},
+     "properties": {"name": "Test Clinic Bravo", "amenity": "clinic", "healthcare": "clinic", "operator:type": "private", "osm_id": "2"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.200, 5.600]},
+     "properties": {"name": "Test Pharmacy Charlie", "amenity": "pharmacy", "healthcare": "pharmacy", "osm_id": "3"}},
+    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[-1.62, 6.68], [-1.60, 6.68], [-1.60, 6.70], [-1.62, 6.70], [-1.62, 6.68]]]},
+     "properties": {"name": "Test Hospital Delta", "amenity": "hospital", "operator_type": "government", "osm_id": "4"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-0.840, 9.400]},
+     "properties": {"healthcare": "doctors", "osm_id": "5"}}
+  ]
+}

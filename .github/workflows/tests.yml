@@ -1,0 +1,20 @@
+# Runs the tests on GitHub's computers every time you push.
+# A green tick on GitHub means they passed.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --extra dev
+      - name: Run tests
+        run: uv run pytest -q
