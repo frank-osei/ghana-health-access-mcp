@@ -78,7 +78,7 @@ $env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/<yo
 ## Limitations
 
 - **Straight-line distance, not road distance.** Real travel is longer, and depends on roads, transport and cost.
-- - **Data is from 1 December 2026.** HDX updates it monthly. OpenStreetMap coverage is uneven across regions, and many fields are empty (HDX rates 4 of 12 attributes as well filled).facilities are missing, and OpenStreetMap coverage is uneven across regions.
+- **Data is from 1 December 2026.** HDX updates it monthly. OpenStreetMap coverage is uneven across regions, and many fields are empty (HDX rates 4 of 12 attributes as well filled).
 - **Tags vary.** Some facilities have no name or type. They appear as "(unnamed)" or "unknown".
 - **A facility existing is not the same as access.** Opening hours, staff, beds and cost aren't in the data.
 
