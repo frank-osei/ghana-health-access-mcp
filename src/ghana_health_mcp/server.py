@@ -28,7 +28,7 @@ log = logging.getLogger("ghana_health_mcp")
 
 ATTRIBUTION = (
     "Data (c) OpenStreetMap contributors, ODbL. Export by the Humanitarian "
-    "OpenStreetMap Team via HDX (last updated 8 Aug 2024). Distances are "
+    "OpenStreetMap Team via HDX (data dated 1 Dec 2026). Distances are "
     "straight-line, not road distance."
 )
 
