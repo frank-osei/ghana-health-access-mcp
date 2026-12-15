@@ -81,6 +81,11 @@ $env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/<yo
 - **Data is from 1 December 2026.** HDX updates it monthly. OpenStreetMap coverage is uneven across regions, and many fields are empty (HDX rates 4 of 12 attributes as well filled).
 - **Tags vary.** Some facilities have no name or type. They appear as "(unnamed)" or "unknown".
 - **A facility existing is not the same as access.** Opening hours, staff, beds and cost aren't in the data.
+- **Who runs a facility is mostly missing.** 2,479 of 2,687 facilities (92%) have no operator type, including Korle Bu Teaching Hospital.
+- **Type labels aren't always right.** For example, Korle Bu Polyclinic is tagged as a hospital, and 81 facilities are tagged only `healthcare=yes`.
+- **Some facilities list several types in one field,** such as `birthing_center;clinic;hospital`, so a filter for one type can miss them.
+- **"Distance from a place" means distance from where Nominatim puts it.** "Madina, Accra" matched the La-Nkwantanang Madina Municipal Assembly, not a specific street or market.
+- **Community health posts aren't in `access_report` yet.** The data has 212 health posts, including CHPS compounds, which are often the nearest care in rural areas.
 
 ## Data credit and licence
 
