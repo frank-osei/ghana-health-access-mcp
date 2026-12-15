@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ghana-health": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "ghana-health-mcp"],
+      "env": {
+        "NOMINATIM_USER_AGENT": "ghana-health-access-mcp/0.1 (https://github.com/frank-osei/ghana-health-access-mcp)"
+      }
+    }
+  }
+}

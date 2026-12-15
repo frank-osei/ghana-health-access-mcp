@@ -205,6 +205,36 @@ def access_report(place: str, radius_km: float = 10.0) -> dict:
     }
 
 
+
+# ---------------------------------------------------------------------------
+# Tool 6 (my improvement): compare several towns at once
+# ---------------------------------------------------------------------------
+@mcp.tool()
+def compare_places(places: list[str], radius_km: float = 10.0) -> list[dict]:
+    """Compare health access across several named places in Ghana, e.g.
+    ["Madina, Accra", "Tamale", "Bolgatanga"]. For each place returns the
+    straight-line distance to the nearest hospital and clinic, and how many
+    facilities lie within radius_km. Use this when the user wants a table
+    comparing towns. Maximum 10 places."""
+    if not places:
+        raise ToolError("places must contain at least one place name")
+    if len(places) > 10:
+        raise ToolError("compare at most 10 places at a time")
+    rows = []
+    for place in places:
+        report = access_report(place, radius_km=radius_km)
+        hospital = report["nearest"]["hospital"]
+        clinic = report["nearest"]["clinic"]
+        rows.append({
+            "place": place,
+            "nearest_hospital": hospital["name"] if hospital else None,
+            "hospital_km": hospital["distance_km"] if hospital else None,
+            "nearest_clinic": clinic["name"] if clinic else None,
+            "clinic_km": clinic["distance_km"] if clinic else None,
+            "facilities_within_radius": report["within_radius"]["count"],
+        })
+    return rows
+
 def main() -> None:
     """Entry point for the `ghana-health-mcp` command."""
     log_path = PROJECT_ROOT / "data" / "server.log"

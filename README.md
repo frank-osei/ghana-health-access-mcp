@@ -8,7 +8,7 @@ Ask your agent "How far is the nearest hospital from Madina?" and it calls these
 
 ## What it does
 
-It gives any MCP-compatible agent (Claude Code, VS Code + Copilot, OpenCode) five tools:
+It gives any MCP-compatible agent (Claude Code, VS Code + Copilot, OpenCode) six tools:
 
 | Tool | What it answers |
 |---|---|
@@ -17,6 +17,7 @@ It gives any MCP-compatible agent (Claude Code, VS Code + Copilot, OpenCode) fiv
 | `facilities_within` | How many facilities are within X km of a point |
 | `search_facilities` | Find a facility by name, e.g. "Korle Bu" |
 | `access_report` | Full report for a named town: nearest hospital, clinic and pharmacy, plus counts nearby |
+| `compare_places` | Side-by-side access table for several towns, in one call |
 
 ## One real finding
 
@@ -72,7 +73,7 @@ $env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/<yo
 - `geo.py` measures straight-line distance with the haversine formula.
 - `data.py` loads the GeoJSON. A hospital drawn as a building outline is reduced to its centre point.
 - `geocode.py` turns a place name into coordinates using Nominatim. It waits 1 second between calls, sends a User-Agent and caches answers, as Nominatim's usage policy asks.
-- `server.py` defines the five tools. The agent reads each tool's docstring to decide when to call it.
+- `server.py` defines the six tools. The agent reads each tool's docstring to decide when to call it.
 - The server talks to the agent over stdio, so it never uses `print()`. Logs go to `data/server.log`.
 
 ## Limitations
