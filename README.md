@@ -4,7 +4,7 @@ An MCP server that lets AI agents answer "how far is care?" anywhere in Ghana, u
 
 Ask your agent "How far is the nearest hospital from Madina?" and it calls these tools to answer with real map data.
 
-<!-- DEMO GIF: replace this line with ![demo](docs/demo.gif) on Friday -->
+![Demo: Claude Code calling the compare_places tool](docs/demo.gif)
 
 ## What it does
 
@@ -21,14 +21,14 @@ It gives any MCP-compatible agent (Claude Code, VS Code + Copilot, OpenCode) six
 
 ## One real finding
 
-<!-- Friday: add one finding you checked yourself, e.g. "Within 5 km of central Tamale there are N clinics, but the nearest hospital is X km away." -->
+Within 10 km (straight line) of Madina, Accra, the OpenStreetMap data lists **364 health facilities, including 43 hospitals**. Within 10 km of Bolgatanga it lists **26, including 5 hospitals**. Part of this gap is likely mapping, not only access: northern Ghana is less fully mapped, and some places tagged "hospital" are smaller clinics. *(Checked with the MCP Inspector; data dated 1 Dec 2026.)*
 
 ## How to run it
 
 You need Python 3.12+, [uv](https://docs.astral.sh/uv/) and Node.js (for the Inspector).
 
 ```bash
-git clone https://github.com/<your-username>/ghana-health-access-mcp.git
+git clone https://github.com/frank-osei/ghana-health-access-mcp.git
 cd ghana-health-access-mcp
 uv sync --extra dev
 uv run pytest -q
@@ -54,18 +54,15 @@ npx -y @modelcontextprotocol/inspector uv run ghana-health-mcp
 
 ### Connect it to an agent
 
-Claude Code:
 
-```bash
-claude mcp add ghana-health -- uv run --directory "/full/path/to/ghana-health-access-mcp" ghana-health-mcp
-```
+Claude Code: open this folder in Claude Code. The `.mcp.json` file in this repo registers the server for you. Type `/mcp` and approve **ghana-health**.
 
 VS Code + Copilot: Command Palette, **MCP: Add Server**, choose a command (stdio) server, and enter the same `uv run --directory ... ghana-health-mcp` command.
 
 Before using `access_report`, set your own User-Agent for Nominatim:
 
 ```powershell
-$env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/<your-username>/ghana-health-access-mcp)"
+$env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/frank-osei/ghana-health-access-mcp)"
 ```
 
 ## How it works
@@ -87,6 +84,13 @@ $env:NOMINATIM_USER_AGENT = "ghana-health-access-mcp/0.1 (https://github.com/<yo
 - **Some facilities list several types in one field,** such as `birthing_center;clinic;hospital`, so a filter for one type can miss them.
 - **"Distance from a place" means distance from where Nominatim puts it.** "Madina, Accra" matched the La-Nkwantanang Madina Municipal Assembly, not a specific street or market.
 - **Community health posts aren't in `access_report` yet.** The data has 212 health posts, including CHPS compounds, which are often the nearest care in rural areas.
+
+## Next steps
+
+- Road travel time instead of straight-line distance, using a routing engine such as OSRM.
+- Include health posts and CHPS compounds in `access_report`.
+- Return counts by facility type in `compare_places`, not only the total.
+- Split multi-value tags like `birthing_center;clinic;hospital` before filtering.
 
 ## Data credit and licence
 
