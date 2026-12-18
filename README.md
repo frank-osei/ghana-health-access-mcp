@@ -17,7 +17,7 @@ It gives any MCP-compatible agent (Claude Code, VS Code + Copilot, OpenCode) six
 | `facilities_within` | How many facilities are within X km of a point |
 | `search_facilities` | Find a facility by name, e.g. "Korle Bu" |
 | `access_report` | Full report for a named town: nearest hospital, clinic and pharmacy, plus counts nearby |
-| `compare_places` | Side-by-side access table for several towns, in one call |
+| `compare_places` | Side-by-side access table for several towns, in one call: nearest hospital and clinic, total facilities and hospitals within the radius |
 
 ## One real finding
 
