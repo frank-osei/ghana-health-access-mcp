@@ -1,0 +1,9 @@
+# Test hospitals_within_radius
+- place: Madina
+  coordinates: -12.4923 123.4567
+  radius_km: 10
+  facilities:
+    - type: hospital
+      name: Madina Health Center
+    - type: clinic
+      name: Madina Clinic
