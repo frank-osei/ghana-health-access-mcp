@@ -15,6 +15,8 @@ def test_compare_places(facilities, monkeypatch):
     assert rows[0]["nearest_hospital"] == "Test Hospital Alpha"
     assert rows[1]["nearest_hospital"] == "Test Hospital Delta"
     assert rows[1]["hospital_km"] == 0.0
+    assert rows[0]["hospitals_within_radius"] == 1
+    assert rows[1]["hospitals_within_radius"] == 1
 
 
 def test_compare_places_rejects_empty_list(facilities):

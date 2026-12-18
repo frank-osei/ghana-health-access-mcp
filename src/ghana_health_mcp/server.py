@@ -214,8 +214,8 @@ def compare_places(places: list[str], radius_km: float = 10.0) -> list[dict]:
     """Compare health access across several named places in Ghana, e.g.
     ["Madina, Accra", "Tamale", "Bolgatanga"]. For each place returns the
     straight-line distance to the nearest hospital and clinic, and how many
-    facilities lie within radius_km. Use this when the user wants a table
-    comparing towns. Maximum 10 places."""
+    facilities, including hospitals, lie within radius_km. Use this when the
+    user wants a table comparing towns. Maximum 10 places."""
     if not places:
         raise ToolError("places must contain at least one place name")
     if len(places) > 10:
@@ -232,6 +232,7 @@ def compare_places(places: list[str], radius_km: float = 10.0) -> list[dict]:
             "nearest_clinic": clinic["name"] if clinic else None,
             "clinic_km": clinic["distance_km"] if clinic else None,
             "facilities_within_radius": report["within_radius"]["count"],
+            "hospitals_within_radius": report["within_radius"]["by_type"].get("hospital", 0),
         })
     return rows
 
